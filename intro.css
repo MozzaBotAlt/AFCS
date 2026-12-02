@@ -1,0 +1,77 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background: #080b12;
+    color: #f2f5ff;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.intro {
+    display: grid;
+    min-height: 100vh;
+    min-height: 100svh;
+    place-items: center;
+    animation: intro-exit 650ms ease 1.05s forwards;
+}
+
+.intro-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: brand-arrive 800ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.brand-mark {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid #c8ff6d;
+    color: #c8ff6d;
+    font-size: 25px;
+    font-weight: 700;
+    transform: skew(-8deg);
+}
+
+.brand-name {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+@keyframes brand-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes intro-exit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro {
+        animation: none;
+    }
+
+    .intro-brand {
+        animation: none;
+    }
+}
