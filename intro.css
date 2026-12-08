@@ -16,62 +16,163 @@ body {
 
 .intro {
     display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 7vw, 7rem);
+    width: min(1440px, 100%);
     min-height: 100vh;
     min-height: 100svh;
-    place-items: center;
-    animation: intro-exit 650ms ease 1.05s forwards;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 5rem);
 }
 
 .intro-brand {
     display: flex;
     align-items: center;
-    gap: 16px;
-    animation: brand-arrive 800ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    width: fit-content;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
 }
 
 .brand-mark {
     display: grid;
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
     place-items: center;
     border: 1px solid #c8ff6d;
     color: #c8ff6d;
-    font-size: 25px;
+    font-size: 21px;
     font-weight: 700;
     transform: skew(-8deg);
 }
 
 .brand-name {
-    font-size: 28px;
-    font-weight: 600;
+    font-size: 24px;
+    font-weight: 700;
     letter-spacing: -1.5px;
 }
 
-@keyframes brand-arrive {
-    from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.96);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+.intro-label {
+    margin: clamp(3rem, 8vh, 6rem) 0 1rem;
+    color: #c8ff6d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
 }
 
-@keyframes intro-exit {
-    to {
-        opacity: 0;
-        visibility: hidden;
-    }
+.intro h1 {
+    max-width: 700px;
+    margin: 0;
+    color: #f2f5ff;
+    font-size: clamp(42px, 6vw, 82px);
+    line-height: 0.98;
+    letter-spacing: -0.065em;
 }
 
-@media (prefers-reduced-motion: reduce) {
+.intro-description {
+    max-width: 560px;
+    margin: 1.5rem 0 0;
+    color: #a3aabd;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.intro-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.intro-primary,
+.intro-secondary {
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.intro-primary {
+    padding: 15px 22px;
+    background: #c8ff6d;
+    color: #10150a;
+}
+
+.intro-secondary {
+    color: #f2f5ff;
+    text-decoration: underline;
+    text-decoration-color: rgba(242, 245, 255, 0.4);
+    text-underline-offset: 4px;
+}
+
+.intro-image {
+    min-height: 540px;
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.intro-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(5, 7, 12, 0.68));
+    pointer-events: none;
+}
+
+.intro-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.intro-image figcaption {
+    position: absolute;
+    z-index: 1;
+    right: 1rem;
+    bottom: 1rem;
+    color: #f2f5ff;
+    font-size: 12px;
+}
+
+.intro-image a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
     .intro {
-        animation: none;
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 2rem;
+        padding: 1.5rem;
     }
 
-    .intro-brand {
-        animation: none;
+    .intro-label {
+        margin-top: 3rem;
+    }
+
+    .intro h1 {
+        font-size: clamp(40px, 12vw, 64px);
+    }
+
+    .intro-image {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 420px) {
+    .intro-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .intro-primary {
+        text-align: center;
     }
 }

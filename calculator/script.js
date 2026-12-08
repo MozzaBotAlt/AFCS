@@ -350,7 +350,7 @@ function createHeirResultCard(heirName, heirData) {
 
   let countDisplay = '';
   if (count > 1) {
-    countDisplay = `<div class="portion"><span>Count:</span><span class="portion-value">× ${count}</span></div>`;
+    countDisplay = `<div class="portion"><span>Count:</span><span class="portion-value">${count}</span></div>`;
   }
 
   card.innerHTML = `
