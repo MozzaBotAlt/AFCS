@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favico.ico" sizes="any">
+  <link rel="icon" href="/favico.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/favico.png">
+  <title>404_NO_CONTENT // MOZZABOT_SYS</title>
+  <style>
+    :root {
+      --bg: #05080f;
+      --terminal-bg: #0a0f1c;
+      --header-bg: #0f172a;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-mono);
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .terminal-window {
+      width: 100%;
+      max-width: 720px;
+      background: var(--terminal-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(56, 189, 248, 0.08);
+    }
+
+    .terminal-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-amber { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .terminal-title {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .status-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .terminal-body {
+      padding: 26px 24px;
+    }
+
+    .prompt-line {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .prompt-line .user { color: var(--green); }
+    .prompt-line .path { color: var(--cyan); }
+
+    .error-banner {
+      border-left: 3px solid var(--amber);
+      background: rgba(245, 158, 11, 0.06);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+
+    .error-banner h1 {
+      font-size: 1.25rem;
+      color: var(--amber);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .error-banner p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .code-block {
+      background: #04070d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 22px;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .line-num {
+      color: #334155;
+      user-select: none;
+      margin-right: 14px;
+    }
+
+    .key { color: var(--cyan); }
+    .str { color: var(--green); }
+    .warn { color: var(--amber); }
+    .comment { color: #475569; }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--cyan);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .footer-bar {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 340px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 12px 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-proceed {
+      background: var(--cyan);
+      color: #030712;
+      border: none;
+    }
+
+    .btn-proceed:hover {
+      background: #7dd3fc;
+    }
+  </style>
+</head>
+<body>
+  <main class="terminal-window">
+    <header class="terminal-header">
+      <div class="window-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-amber"></span>
+        <span class="dot dot-green"></span>
+      </div>
+      <div class="terminal-title">guest@mozzabot-node: ~/route-check</div>
+      <div class="status-tag">ERR_404_NO_CONTENT</div>
+    </header>
+
+    <section class="terminal-body">
+      <div class="prompt-line">
+        <span class="user">visitor@mozzabot</span>:<span class="path" id="termPath">~</span>$ inspect --route --client
+      </div>
+
+      <div class="error-banner">
+        <h1>[404] NO_CONTENT_AVAILABLE</h1>
+        <p>
+          No public payload or active module is mounted at this endpoint.
+          Contact a Mozzabot representative to verify access or request onboarding before proceeding.
+        </p>
+      </div>
+
+      <div class="code-block" aria-label="System Diagnostics">
+        <div><span class="line-num">01</span><span class="comment">// Connection & Route Telemetry</span></div>
+        <div><span class="line-num">02</span>{</div>
+        <div><span class="line-num">03</span>  <span class="key">"status_code"</span>: <span class="warn">"404_NO_CONTENT"</span>,</div>
+        <div><span class="line-num">04</span>  <span class="key">"client_ip"</span>: <span class="str" id="clientIp">"resolving_ip..."</span>,</div>
+        <div><span class="line-num">05</span>  <span class="key">"host"</span>: <span class="str" id="hostName">"localhost"</span>,</div>
+        <div><span class="line-num">06</span>  <span class="key">"next_step"</span>: <span class="warn">"CONTACT_REPRESENTATIVE_REQUIRED"</span></div>
+        <div><span class="line-num">07</span>}<span class="cursor"></span></div>
+      </div>
+
+      <footer class="footer-bar">
+        <p class="footer-note">
+          > No content available at this location. Contact our team before proceeding.
+        </p>
+        <button type="button" class="btn btn-proceed" id="contactBtn">
+          ./contact-mozzabot.sh →
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const CONFIG = {
+      contactPageUrl: "https://contact-mozzabot.vercel.app", // <-- Replace with your actual contact page URL
+      passSourceSite: true                           // <-- Appends ?source_site=... to the contact URL
+    };
+
+    const host = window.location.host || "local-preview";
+
+    // Populate terminal fields
+    document.getElementById("termPath").textContent = window.location.pathname || "/";
+    document.getElementById("hostName").textContent = `"${host}"`;
+
+    // Fetch visitor public IP address
+    const clientIpEl = document.getElementById("clientIp");
+    fetch("https://api.ipify.org?format=json")
+      .then((res) => res.json())
+      .then((data) => {
+        clientIpEl.textContent = `"${data.ip}"`;
+      })
+      .catch(() => {
+        clientIpEl.textContent = `"UNAVAILABLE (CLIENT_MASKED)"`;
+      });
+
+    // Redirect to contact website
+    document.getElementById("contactBtn").addEventListener("click", () => {
+      let destination = CONFIG.contactPageUrl;
+      if (CONFIG.passSourceSite) {
+        const url = new URL(destination);
+        url.searchParams.set("source_site", host);
+        destination = url.toString();
+      }
+      window.location.href = destination;
+    });
+  </script>
+</body>
+</html>
